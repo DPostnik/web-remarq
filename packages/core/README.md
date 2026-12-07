@@ -147,8 +147,8 @@ Releasing in empty space leaves the tool active for another attempt.
 In a browser with Web Speech recognition, select **Record voice feedback** and
 allow microphone access. Speak while you click elements to mark them. Select
 **Stop recording and save voice feedback** to save a single annotation with the
-transcript, numbered references, elapsed times, and element details. Select
-**Export → Copy voice feedback** to copy the same message. Press Escape to cancel.
+transcript, numbered references, elapsed times, and element details. The full message is also copied to your clipboard. Select
+**Export → Copy voice feedback** to copy it again. Press Escape to cancel.
 
 With the zero-config local server, the agent receives the recording as one item.
 Draft mode still requires **Submit**. If the browser ends recognition early,

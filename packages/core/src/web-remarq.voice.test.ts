@@ -65,6 +65,7 @@ describe('voice feedback', () => {
     button('voice').click()
     expect(voice.session.stop).toHaveBeenCalledOnce()
     expect(voice.save).not.toHaveBeenCalled()
+    expect(writeText).not.toHaveBeenCalled()
     voice.transcript('Make this bigger, then fix the subtitle.')
     voice.end()
     await tick()
@@ -81,6 +82,8 @@ describe('voice feedback', () => {
     expect(annotation.comment).toContain('Source: Hero.tsx:3:1')
     expect(annotation.comment).toContain('data-testid="subtitle"')
     expect(annotation.comment).toMatch(/\[2\] \d+\.\ds/)
+    expect(writeText).toHaveBeenCalledExactlyOnceWith(annotation.comment)
+    writeText.mockClear()
     const menu = button('copy-voice').closest<HTMLElement>('.remarq-export-menu')!
     expect(menu.hidden).toBe(true)
     expect(button('copy').hidden).toBe(false)

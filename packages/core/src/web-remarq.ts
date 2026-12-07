@@ -665,6 +665,8 @@ function finishRecording(): void {
     return
   }
 
+  copyText(voiceMessage)
+
   // One regular annotation gives the existing outbox and both agent
   // transports one receipt for the complete recording.
   const fingerprint = {
@@ -685,7 +687,6 @@ function finishRecording(): void {
     })
   }
   saveAnnotation(annotation)
-  showToast(themeManager.container, 'Voice feedback added.')
 }
 
 function handlePageClick(e: MouseEvent): void {

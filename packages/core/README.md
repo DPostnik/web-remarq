@@ -53,6 +53,7 @@ WebRemarq.init({
   classFilter: (name) => boolean,    // custom class filter for fingerprinting
   dataAttribute: 'data-annotate',    // which data-attr to use as stable anchor
   position: 'bottom-right',          // toolbar anchor
+  toolbarButtons: { brush: true },   // show/hide toolbar buttons (see below)
   shortcuts: true,                   // enable keyboard shortcuts (default true)
   storage: new LocalStorageAdapter(), // pluggable storage backend (default)
   submitFlow: false,                 // opt-in draft mode (default false)
@@ -314,7 +315,7 @@ Works without any markup changes, but for guaranteed stable matching add `data-a
 
 ## UI Components
 
-- **Toolbar** — fixed bottom-right panel with inspect, spacing, copy, export, import, clear, theme, minimize
+- **Toolbar** — fixed bottom-right panel. By default: inspect, spacing, voice, copy, clear, minimize. Turn any button on or off with `toolbarButtons`: `{ inspect, spacing, brush, voice, copy, export, import, clear, theme, help, minimize }`, e.g. `{ export: true, clear: false }`. Brush, export, import, theme and help are off by default; `?` still opens help, and the `WebRemarq.export*` / `import` API keeps working. Review and Submit appear on their own when there is something to review or submit
 - **Inspect mode** — hover to highlight, click to annotate
 - **Spacing inspector** — visualizes margin, padding, content, flex gap on hover
 - **Markers** - numbered circles, color per lifecycle state (draft = gray outlined, orange = pending, yellow = in_progress, blue = fixed_unverified, green = verified, gray = dismissed)

@@ -106,6 +106,12 @@ describe('widget virtual module content', () => {
     expect(widgetModuleSource({ position: 'top-right' })).toContain('{"simple":true,"position":"top-right"}');
   });
 
+  it('passes only boolean toolbar button switches through', () => {
+    const src = widgetModuleSource({ toolbarButtons: { brush: true, clear: false, theme: 'yes', '"x': true } as never })
+    expect(src).toContain('{"simple":true,"toolbarButtons":{"brush":true,"clear":false}}')
+    expect(widgetModuleSource({ toolbarButtons: { theme: 'yes' } as never })).toContain('{"simple":true}')
+  });
+
   it('never turns option values into code: unknown keys and invalid values are dropped', () => {
     const evil = { simple: true, position: '");alert(1);//', theme: 'x', storage: 'bad', extra: '</script>' } as never;
     const src = widgetModuleSource(evil);

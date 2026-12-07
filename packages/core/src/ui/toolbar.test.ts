@@ -51,3 +51,34 @@ describe('Toolbar submit button', () => {
     expect((btn.querySelector('.remarq-badge') as HTMLElement).style.display).toBe('none')
   })
 })
+
+describe('Toolbar visible buttons', () => {
+  const actions = (container: HTMLElement) =>
+    [...container.querySelectorAll('.remarq-toolbar > [data-remarq-action], .remarq-toolbar > div:not(.remarq-voice-paused) > [data-remarq-action]')]
+      .map((el) => el.getAttribute('data-remarq-action'))
+      .filter((action) => action !== 'review')
+
+  let container: HTMLElement
+  let toolbar: Toolbar
+
+  beforeEach(() => {
+    container = document.createElement('div')
+    document.body.appendChild(container)
+  })
+
+  afterEach(() => {
+    toolbar?.destroy()
+    container.remove()
+  })
+
+  it('shows the default set only', () => {
+    toolbar = new Toolbar(container, { ...NOOP, onBrush: () => {}, onVoice: () => {}, onCopyVoice: () => {} })
+    expect(actions(container)).toEqual(['inspect', 'spacing', 'voice', 'copy', 'clear', 'minimize'])
+  })
+
+  it('lets options turn buttons on and off', () => {
+    toolbar = new Toolbar(container, { ...NOOP, onBrush: () => {} }, 'bottom-right', false,
+      { brush: true, export: true, help: true, clear: false })
+    expect(actions(container)).toEqual(['inspect', 'spacing', 'brush', 'copy', 'export', 'help', 'minimize'])
+  })
+})

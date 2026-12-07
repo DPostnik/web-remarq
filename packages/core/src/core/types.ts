@@ -138,11 +138,23 @@ export interface AnnotationStore {
 
 export type ToolbarPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
 
+/** Toolbar buttons that `toolbarButtons` can show or hide. Review and Submit follow their own state. */
+export type ToolbarButton =
+  | 'inspect' | 'spacing' | 'brush' | 'voice' | 'copy'
+  | 'export' | 'import' | 'clear' | 'theme' | 'help' | 'minimize'
+
 export interface WebRemarqOptions {
   theme?: 'light' | 'dark'
   classFilter?: (className: string) => boolean
   dataAttribute?: string
   position?: ToolbarPosition
+  /**
+   * Show (`true`) or hide (`false`) individual toolbar buttons. Unlisted buttons keep
+   * their defaults: inspect, spacing, voice, copy, clear and minimize are shown;
+   * brush, export, import, theme and help are hidden. The `?` shortcut and the
+   * programmatic API work either way.
+   */
+  toolbarButtons?: Partial<Record<ToolbarButton, boolean>>
   shortcuts?: boolean
   storage?: StorageAdapter
   speech?: SpeechAdapter | false

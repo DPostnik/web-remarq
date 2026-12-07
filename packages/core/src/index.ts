@@ -20,6 +20,7 @@ export type {
   AgentAnnotation,
   AgentLifecycleEvent,
   ToolbarPosition,
+  ToolbarButton,
   StorageAdapter,
   StorageChangeEvent,
   StorageStatus,

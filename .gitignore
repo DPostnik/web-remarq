@@ -16,3 +16,4 @@ packages/core/test/
 .claude/
 spikes/
 hyperframes-videos/
+.agents/

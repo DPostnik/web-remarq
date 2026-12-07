@@ -14,6 +14,8 @@ export interface WidgetOptions {
   simple?: boolean
   position?: (typeof POSITIONS)[number]
   theme?: (typeof THEMES)[number]
+  /** Show or hide toolbar buttons, e.g. `{ brush: true, clear: false }`. See `toolbarButtons` in web-remarq. */
+  toolbarButtons?: Record<string, boolean>
 }
 
 /**
@@ -26,6 +28,11 @@ export function widgetInitOptions(widget: boolean | WidgetOptions | undefined): 
   const init: Record<string, unknown> = { simple: given.simple !== false }
   if ((POSITIONS as readonly unknown[]).includes(given.position)) init.position = given.position
   if ((THEMES as readonly unknown[]).includes(given.theme)) init.theme = given.theme
+  if (given.toolbarButtons && typeof given.toolbarButtons === 'object') {
+    const buttons = Object.fromEntries(Object.entries(given.toolbarButtons)
+      .filter(([key, on]) => /^[a-z]+$/.test(key) && typeof on === 'boolean'))
+    if (Object.keys(buttons).length) init.toolbarButtons = buttons
+  }
   return init
 }
 

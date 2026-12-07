@@ -1292,7 +1292,7 @@ export const WebRemarq = {
           else closeReview(true)
         },
         ...(options.submitFlow && !options.simple ? { onSubmit: () => submitAllDrafts() } : {}),
-      }, position, options.simple)
+      }, position, options.simple, options.toolbarButtons)
       reviewPanel = new ReviewPanel({
         select: openReview,
         confirm: confirmReview,

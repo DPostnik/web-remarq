@@ -1,4 +1,19 @@
-import type { StorageStatus, ToolbarPosition } from '../core/types'
+import type { StorageStatus, ToolbarButton, ToolbarPosition } from '../core/types'
+
+// The everyday agent workflow needs only these; the rest stay one option away.
+const DEFAULT_BUTTONS: Record<ToolbarButton, boolean> = {
+  inspect: true,
+  spacing: true,
+  brush: false,
+  voice: true,
+  copy: true,
+  export: false,
+  import: false,
+  clear: true,
+  theme: false,
+  help: false,
+  minimize: true,
+}
 
 const SYNC_LABEL: Record<StorageStatus['state'], string> = {
   synced: 'Saved to the local server',
@@ -90,6 +105,7 @@ export class Toolbar {
     callbacks: ToolbarCallbacks,
     private position: ToolbarPosition = 'bottom-right',
     private simple = false,
+    visible: Partial<Record<ToolbarButton, boolean>> = {},
   ) {
     this.toolbarEl = document.createElement('div')
     this.toolbarEl.className = `remarq-toolbar remarq-pos-${position}`
@@ -177,27 +193,33 @@ export class Toolbar {
     this.buttons = [this.inspectBtn, this.spacingBtn, ...(this.submitBtn ? [this.submitBtn] : []), copyBtn, exportGroup, importBtn, clearBtn, themeBtn, helpBtn]
     if (this.brushBtn) this.buttons.push(this.brushBtn)
 
-    this.toolbarEl.appendChild(this.inspectBtn)
-    this.toolbarEl.appendChild(this.reviewBtn)
-    this.toolbarEl.appendChild(this.spacingBtn)
-    if (this.brushBtn) this.toolbarEl.append(this.brushBtn)
-    if (this.voiceBtn) this.toolbarEl.append(this.voiceBtn)
-    if (this.pausedVoiceEl) this.toolbarEl.appendChild(this.pausedVoiceEl)
-    if (this.submitBtn) this.toolbarEl.appendChild(this.submitBtn)
-    this.toolbarEl.appendChild(copyBtn)
-    this.toolbarEl.appendChild(exportGroup)
-    this.toolbarEl.appendChild(importBtn)
-    this.toolbarEl.appendChild(clearBtn)
-    this.toolbarEl.appendChild(themeBtn)
-    this.toolbarEl.appendChild(helpBtn)
-    this.toolbarEl.appendChild(minimizeBtn)
+    const shown = { ...DEFAULT_BUTTONS, ...visible }
+    const items: [ToolbarButton | null, HTMLElement | null | undefined][] = [
+      ['inspect', this.inspectBtn],
+      [null, this.reviewBtn],
+      ['spacing', this.spacingBtn],
+      ['brush', this.brushBtn],
+      ['voice', this.voiceBtn],
+      ['voice', this.pausedVoiceEl],
+      [null, this.submitBtn],
+      ['copy', copyBtn],
+      ['export', exportGroup],
+      ['import', importBtn],
+      ['clear', clearBtn],
+      ['theme', themeBtn],
+      ['help', helpBtn],
+      ['minimize', minimizeBtn],
+    ]
+    for (const [key, el] of items) {
+      if (el && (key === null || shown[key])) this.toolbarEl.append(el)
+    }
     this.toolbarEl.appendChild(this.fileInput)
 
     if (simple) {
       this.simpleEl = document.createElement('span')
       this.simpleEl.className = 'remarq-simple-status'
       this.simpleEl.style.display = 'none'
-      this.toolbarEl.insertBefore(this.simpleEl, this.inspectBtn)
+      this.toolbarEl.prepend(this.simpleEl)
     }
 
     container.appendChild(this.toolbarEl)

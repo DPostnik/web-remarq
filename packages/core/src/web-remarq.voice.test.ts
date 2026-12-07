@@ -14,6 +14,7 @@ function startWidget(opts: { simple?: boolean; submitFlow?: boolean } = {}) {
   })
   WebRemarq.init({
     ...opts,
+    toolbarButtons: { export: true },
     storage,
     speech: {
       isSupported: () => true,
